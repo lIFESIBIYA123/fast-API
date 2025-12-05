@@ -9,3 +9,8 @@ pwd_context = CryptContext(
 
 def hash(password: str):
     return pwd_context.hash(password)
+
+
+# this function verifies plain password with hashed password
+def verify(plain_password, hashed_password):
+    return pwd_context.verify(plain_password, hashed_password)

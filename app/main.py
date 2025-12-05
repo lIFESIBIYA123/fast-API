@@ -9,7 +9,7 @@ from .database import engine, get_db
 from sqlalchemy.orm import Session
 from typing import Optional, List
 from passlib.context import CryptContext
-from .routers import post, user
+from .routers import post, user, auth
 
 
 
@@ -45,6 +45,7 @@ def find_index_post(id):
 
 app.include_router(post.router)
 app.include_router(user.router)
+app.include_router(auth.router)
 
 @app.get("/")
 def root():
